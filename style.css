@@ -1,0 +1,117 @@
+:root {
+  --bg: #0a1122; --deep: #101c3b; --blue: #1c46d8; --sky: #86b8ff;
+  --ink: #f2f5fb; --soft: #aab6cc; --white: #f1f4fa; --grey: #46526f;
+}
+* { box-sizing: border-box; min-width: 0 }
+html { background: var(--bg); scroll-behavior: smooth }
+body { color-scheme: dark; margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Archivo, Helvetica, Arial, sans-serif; overflow-x: clip }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0 }
+h1, h2 { font-weight: 800; font-stretch: 118%; line-height: 1.05; letter-spacing: -.015em; text-wrap: balance }
+h1 { font-size: clamp(38px, 5.4vw, 64px) }
+h2 { font-size: clamp(29px, 4vw, 44px) }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px }
+p, li { max-width: 62ch }
+ul { padding-left: 1.1em }
+li + li { margin-top: 5px }
+a { color: var(--sky); text-underline-offset: 4px }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px }
+img, svg { display: block; max-width: 100% }
+.in { max-width: 1200px; margin: auto; padding-inline: max(5vw, 18px) }
+
+/* Front page: the robot crowd */
+.hero { position: relative; overflow: hidden }
+.disc { position: absolute; width: min(62vw, 920px); aspect-ratio: 1; border-radius: 50%; background: var(--blue); right: max(-13vw, calc(50vw - 840px)); top: 50%; transform: translateY(-50%) }
+.hero .in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; min-height: min(92vh, 780px); padding-block: 40px }
+.lead { font-size: clamp(19px, 2vw, 23px); line-height: 1.4; margin-top: 18px }
+.sub { color: var(--soft); margin-top: 14px }
+.tip { margin-top: 24px; font-weight: 600; color: var(--sky) }
+#crowd { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; max-width: 560px; margin-left: auto }
+#crowd a { color: #fff; text-decoration: none; text-align: center; font-weight: 700; line-height: 1.25; padding: 12px 6px 14px; border-radius: 12px; transition: background .25s }
+#crowd svg { width: min(100%, 200px); margin: 0 auto 6px; transition: transform .3s }
+#crowd a:hover, #crowd a:focus-visible { background: var(--bg) }
+#crowd a:hover svg { transform: translateY(-8px) scale(1.05) }
+
+/* The conveyor belt */
+#projects { background: var(--blue); scroll-margin-top: 0 }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 40px }
+.bar div { display: flex; gap: 10px }
+.bar button { min-width: 104px; height: 46px; padding: 0 16px; border-radius: 8px; background: var(--bg); font-weight: 700 }
+.bar button:hover { background: #24335f }
+#belt { position: relative; height: 350px; overflow: hidden }
+.line { position: absolute; left: 0; right: 0; bottom: 62px; height: 24px; background: var(--grey); border-block: 4px solid var(--white) }
+.line::after { content: ""; position: absolute; inset: 3px 0; background: repeating-linear-gradient(90deg, var(--white) 0 6px, transparent 6px 40px); background-position-x: var(--move, 0) }
+#belt button { position: absolute; left: -75px; bottom: 0; width: 150px; height: 226px; font-weight: 700; display: flex; flex-direction: column; justify-content: space-between; align-items: center }
+#belt button svg { width: 150px; height: 150px; transition: transform .5s }
+#belt button span { height: 48px; font-size: 16px; line-height: 1.2; padding-top: 6px; white-space: nowrap }
+#belt button[aria-pressed=false] span { color: #c9d8ff }
+#belt.up [aria-pressed=true] svg { transform: translateY(-78px) }
+#claw { position: absolute; left: 50%; top: 0; width: 76px; margin-left: -38px; height: 34px; transition: height .5s }
+#belt.down #claw { height: 142px }
+#belt.up #claw { height: 64px }
+#claw::before { content: ""; position: absolute; left: 29px; width: 18px; top: 0; bottom: 18px; background: var(--white) }
+#claw::after { content: ""; position: absolute; inset: auto 2px 0; height: 24px; border: 8px solid var(--sky); border-bottom: 0; border-radius: 9px 9px 0 0 }
+
+/* One project */
+.project { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 32px clamp(28px, 5vw, 76px); align-items: start; padding-block: 56px 80px; animation: appear .45s }
+.project[hidden] { display: none }
+.text > * + * { margin-top: 20px }
+.text .role { color: var(--sky); font-weight: 600; margin-top: 10px }
+.extra { border: 1px solid #2a3a66; border-radius: 10px; padding: 18px 22px; background: var(--deep) }
+.team { color: var(--soft) }
+.team h3 { color: var(--ink) }
+.tech { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none }
+.tech li { margin: 0; font-size: 14px; line-height: 1; padding: 8px 10px; border-radius: 5px; background: #1b2a50 }
+.photos { display: grid; gap: 22px }
+.photos img { width: 100%; max-height: 780px; object-fit: cover; object-position: top; border-radius: 12px }
+.photos figcaption { font-size: 15px; color: var(--soft); margin-top: 8px }
+.portrait { background: var(--deep); border-radius: 12px; padding: 24px }
+.portrait svg { width: min(100%, 300px); margin: auto }
+
+/* Skills and footer */
+.skills { background: var(--blue); padding-block: clamp(44px, 6vw, 80px) }
+.skills .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px clamp(28px, 6vw, 90px) }
+.skills p { margin-top: 14px; color: #dbe6ff }
+.skills dl { display: grid; gap: 20px }
+.skills dt { font-weight: 700; line-height: 1.35 }
+.skills dt span { display: block; font-weight: 400; font-size: 15px; color: #dbe6ff }
+.level { height: 10px; margin-top: 8px; background: #0e2a93; border-radius: 2px }
+.level i { display: block; height: 100%; background: #fff; border-radius: 2px }
+.end .in { display: flex; flex-wrap: wrap; gap: 20px 60px; justify-content: space-between; align-items: end; padding-block: 56px }
+.end p { margin-top: 10px; color: var(--soft) }
+.end a { font-size: 20px; font-weight: 700; display: inline-block; padding: 10px 0 }
+
+@media (max-width: 800px) {
+  .hero .in { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 36px 28px }
+  .disc { width: 130vw; right: -15vw; top: auto; bottom: -22vw; transform: none }
+  #crowd { margin: auto; width: 100% }
+  .project, .skills .in { grid-template-columns: minmax(0, 1fr) }
+  .project { padding-block: 36px 56px }
+  .text { order: -1 }
+  #belt { height: 320px }
+}
+
+/* Robot movements */
+svg * { transform-box: fill-box }
+.spin { transform-origin: center; animation: spin 3s linear infinite }
+.wave { transform-origin: 50% 100%; animation: wave 1.3s ease-in-out infinite }
+.lift { animation: lift 3.2s ease-in-out infinite }
+.look { animation: look 3s ease-in-out infinite }
+.jab { animation: jab 1.5s infinite }
+.jab.late { animation-delay: .75s }
+.slide { animation: slide 2.4s ease-in-out infinite }
+.hop { animation: hop 1.7s infinite }
+.hover { animation: hover 2s ease-in-out infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes wave { 50% { transform: rotate(26deg) } }
+@keyframes lift { 50% { transform: translateY(-9px) } }
+@keyframes look { 50% { transform: translateX(-10px) } }
+@keyframes jab { 0%, 60%, 100% { transform: none } 75% { transform: translate(10px, -4px) } }
+@keyframes slide { 50% { transform: translateX(36px) } }
+@keyframes hop { 0%, 55%, 100% { transform: none } 78% { transform: translateY(-22px) } }
+@keyframes hover { 50% { transform: translateY(-9px) } }
+@keyframes appear { from { opacity: 0; transform: translateY(14px) } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

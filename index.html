@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Justus Ikävalko projects</title>
+<meta name="description" content="Justus Ikävalko, automation and robotics student at Aalto University. Humanoids, courier robot, rover autonomy and robot learning.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c46d8'/%3E%3Crect x='5' y='6' width='22' height='20' rx='9' fill='%23f1f4fa'/%3E%3Crect x='8' y='12' width='16' height='8' rx='4' fill='%230a1122'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="disc"></div>
+  <div class="in">
+    <div>
+      <h1>Justus Ikävalko</h1>
+      <p class="lead">I build software for robots, from motor control to robot learning.</p>
+      <p class="sub">Automation and robotics student at Aalto University. Looking for a summer 2027 job in the Helsinki region.</p>
+      <p class="tip">Pick a robot to see its project.</p>
+    </div>
+    <nav id="crowd" aria-label="Projects"></nav>
+  </div>
+</header>
+
+<main>
+  <section id="projects">
+    <div class="in bar"><h2>Projects</h2><div><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
+    <div id="belt"><div class="line"></div><div id="claw"></div></div>
+  </section>
+  <div class="in" id="details" aria-live="polite"></div>
+  <noscript><p class="in">This page needs JavaScript to show the projects. You can also find them on <a href="https://github.com/justusikavalko">GitHub</a>.</p></noscript>
+
+  <section class="skills"><div class="in">
+    <div><h2>Skills</h2><p>My own estimate of each level, and where I have used the skill.</p></div>
+    <dl id="skills"></dl>
+  </div></section>
+</main>
+
+<footer class="end"><div class="in">
+  <div><h2>More about me</h2><p>I am also Operations Lead at Aalto Robotics Club. I organise events, demo our robots to the public and help with social media.</p></div>
+  <a href="https://github.com/justusikavalko">GitHub: justusikavalko</a>
+</div></footer>
+
+<script src="content.js"></script>
+<script src="robots.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
