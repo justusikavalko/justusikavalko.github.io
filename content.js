@@ -13,23 +13,23 @@ const PROJECTS = [
     name: 'Booster T1',
     robot: 'humanoid',
     role: 'Hardware, teleoperation and research, since October 2026',
-    intro: 'Aalto Robotics Club’s humanoid arrived partly broken. We are repairing it, giving it hands and teaching it to handle objects.',
+    intro: 'Aalto Robotics Club’s humanoid arrived partly broken. We are repairing it, modifying it and training it.',
     mine: [
-      'Find faults and repair or replace broken parts.',
+      'Repair or replace broken parts.',
       'Integrate five-fingered Inspire hands.',
       'Develop teleoperation, so the hands follow a person wearing motion capture gloves.',
-      'Work on bringing the depth camera into ROS 2.'
+      'Train policies in simulation.'
     ],
     extra: {
       title: 'Research: two humanoids, one object',
-      text: 'Since December 2026 I have been a research assistant for credits in the Aalto Robot Learning Group. I study how two humanoids can carry objects together, and I plan the work independently.'
+      text: 'Since December 2026 I have been a research assistant for credits in the Aalto Robot Learning Group. I study how two humanoids can carry objects together.'
     },
     team: 'Trains walking policies in simulation, builds new mechanics and electronics, and develops speech and interaction.',
     link: ['Project page of the club', 'https://site.aaltoroboticsclub.fi/projects/humanoid-booster-t1'],
     photos: [
       { file: 'booster-1.jpg', alt: 'A silver and black humanoid robot lying in a cardboard box with its arms behind its head', text: 'The Booster T1 taking it easy in its box.' }
     ],
-    tech: ['ROS 2', 'Isaac Sim / Lab', 'MuJoCo', 'PyTorch', 'OptiTrack', 'Inspire hands', 'Rokoko gloves']
+    tech: ['ROS 2', 'Isaac Sim / Lab', 'MuJoCo', 'PyTorch', 'Machine learning', 'OptiTrack', 'Inspire hands', 'Rokoko gloves']
   },
   {
     id: 'courier',
@@ -45,12 +45,12 @@ const PROJECTS = [
       'Implemented BLDC motor control, manual teleoperation and odometry from the wheel encoders.',
       'Containerised the team’s build environment.'
     ],
-    team: 'Mechanics, electronics, mapping and navigation. I also took part in the autonomy team. The next milestone is a fully autonomous delivery.',
+    team: 'Mechanics, electronics, mapping and navigation. I also took part in the autonomy team, working on autonomous navigation. The next milestone is a fully autonomous delivery.',
     link: ['Project page of the club', 'https://site.aaltoroboticsclub.fi/projects/courier-robot'],
     photos: [
       { file: 'courier-1.jpg', alt: 'The Courier Robot prototype: an aluminium frame on wheels with a scissor lift, a wooden top and visible wiring', text: 'The prototype, with its scissor lift and electronics.' }
     ],
-    tech: ['C/C++', 'Zephyr RTOS', 'micro-ROS', 'ROS 2', 'STM32', 'Jetson Orin Nano', 'UART, CAN']
+    tech: ['C/C++', 'Zephyr RTOS', 'micro-ROS', 'ROS 2', 'STM32', 'Jetson Orin Nano', 'UART, CAN', 'Localization & mapping', 'Perception']
   },
   {
     id: 'rover',
@@ -76,11 +76,11 @@ const PROJECTS = [
 
 /* level: 0 to 100 */
 const SKILLS = [
-  { name: 'C/C++', level: 80, where: 'Courier Robot firmware' },
-  { name: 'Python', level: 60, where: 'Research' },
-  { name: 'Microcontrollers', level: 60, where: 'STM32, ESP32, Arduino' },
+  { name: 'C/C++', level: 75, where: 'Courier Robot firmware' },
+  { name: 'Python', level: 55, where: 'Research' },
+  { name: 'Microcontrollers', level: 55, where: 'STM32, ESP32, Arduino' },
   { name: 'ROS 2 and micro-ROS', level: 50, where: 'Courier Robot, Booster T1' },
   { name: 'Zephyr RTOS', level: 50, where: 'Courier Robot firmware' },
-  { name: 'Simulation and machine learning', level: 40, where: 'Research, robot boxing' },
-  { name: 'PLC', level: 40, where: 'CODESYS coursework' }
+  { name: 'Simulation and machine learning', level: 45, where: 'Research, robot boxing' },
+  { name: 'PLC', level: 35, where: 'CODESYS coursework' }
 ];
